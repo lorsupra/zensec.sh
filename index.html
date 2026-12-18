@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZenSec | Decima for Jira Cloud</title>
+  <meta name="description" content="Decima is a Jira Cloud app for cloud providers under FedRAMP's VDR and VER rules. It tracks evaluations and deadlines on the Jira ticket and builds the required reports.">
+  <meta property="og:title" content="Decima by ZenSec">
+  <meta property="og:description" content="Decima is a Jira Cloud app for cloud providers under FedRAMP's VDR and VER rules. It tracks evaluations and deadlines on the Jira ticket and builds the required reports.">
+  <meta property="og:url" content="https://zensec.sh/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://zensec.sh/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Decima by ZenSec: VDR and VER deadlines and reports on the Jira ticket">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://zensec.sh/">
+  <link rel="icon" href="/assets/enso.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-dasharray="196 37" transform="rotate(-62 50 50)"/><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-dasharray="60 173" transform="rotate(-62 50 50)"/></svg>ZenSec</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#deadlines">Deadlines</a>
+        <a href="#data">Data handling</a>
+        <a href="/security/">Security</a>
+        <a href="/privacy/">Privacy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <h1>Decima puts VDR and VER deadlines and reports on the Jira ticket</h1>
+      <p class="intro">Decima is a Jira Cloud app for cloud providers under FedRAMP's Vulnerability Detection and Response (VDR) and Vulnerability Evaluation and Reporting (VER) rules. Your team records each evaluation on the vulnerability ticket. Decima works out the deadlines from it and builds the required reports from the same records.</p>
+      <p>Decima is in development and not yet listed on the Atlassian Marketplace.</p>
+      <p class="contact-line"><a class="button" href="mailto:robert@zensec.sh?subject=Decima">Email robert@zensec.sh</a> <a href="#data">How Decima handles data</a></p>
+
+      <h2 id="what">What Decima does</h2>
+      <dl>
+        <dt>Evaluation panel</dt>
+        <dd>A panel on each vulnerability ticket records whether the vulnerability is likely exploitable, whether it is internet-reachable and its Potential Agency Impact (PAIN) rating. Every change goes into the record's history with a timestamp.</dd>
+        <dt>Deadlines</dt>
+        <dd>For each item, Decima works out the evaluation deadline, the PAIN reduction window, the 192-day acceptance point and the CISA KEV due date. Items get flagged as late, overdue or likely to go overdue.</dd>
+        <dt>Worklist</dt>
+        <dd>One page lists what needs evaluation, what is due soon, what is overdue and what has to be marked accepted.</dd>
+        <dt>Reports</dt>
+        <dd>Decima builds the Vulnerability Detail Report, Accepted Vulnerability Info and a history snapshot in FedRAMP's JSON formats, plus a monthly report written for people. Each file is checked against FedRAMP's published schemas before you download it.</dd>
+      </dl>
+      <p>Your scanners keep finding vulnerabilities and opening tickets the way they do now.</p>
+
+      <h2 id="deadlines">Deadlines Decima applies</h2>
+      <p>Decima generates every timeframe from FedRAMP's machine-readable rules file. The current build uses release CR26.v33. When FedRAMP publishes a new release, the timeframes get regenerated from it and retested.</p>
+      <p>Evaluation is due 7 days after detection for Class B, 5 days for Class C and 2 days for Class D (<span class="nw">VER-TFR-EVU</span>). After evaluation, the time allowed to reduce PAIN depends on the class, the rating and the exposure (<span class="nw">VDR-TFR-PVR</span>):</p>
+      <div class="table-scroll">
+        <table>
+          <caption>Time allowed from evaluation to reduce PAIN</caption>
+          <thead>
+            <tr><th scope="col">Class</th><th scope="col">PAIN</th><th scope="col">LEV + IRV</th><th scope="col">LEV + NIRV</th><th scope="col">NLEV</th></tr>
+          </thead>
+          <tbody>
+            <tr class="group"><th scope="row" rowspan="4">B</th><td>N5</td><td>4 days</td><td>8 days</td><td>32 days</td></tr>
+            <tr><td>N4</td><td>8 days</td><td>32 days</td><td>64 days</td></tr>
+            <tr><td>N3</td><td>32 days</td><td>64 days</td><td>192 days</td></tr>
+            <tr><td>N2</td><td>96 days</td><td>160 days</td><td>192 days</td></tr>
+            <tr class="group"><th scope="row" rowspan="4">C</th><td>N5</td><td>2 days</td><td>4 days</td><td>16 days</td></tr>
+            <tr><td>N4</td><td>4 days</td><td>8 days</td><td>64 days</td></tr>
+            <tr><td>N3</td><td>16 days</td><td>32 days</td><td>128 days</td></tr>
+            <tr><td>N2</td><td>48 days</td><td>128 days</td><td>192 days</td></tr>
+            <tr class="group"><th scope="row" rowspan="4">D</th><td>N5</td><td>12 hours</td><td>1 day</td><td>8 days</td></tr>
+            <tr><td>N4</td><td>2 days</td><td>8 days</td><td>32 days</td></tr>
+            <tr><td>N3</td><td>8 days</td><td>16 days</td><td>64 days</td></tr>
+            <tr><td>N2</td><td>24 days</td><td>96 days</td><td>192 days</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">LEV: likely exploitable. IRV: internet-reachable. NIRV: not internet-reachable. NLEV: not likely exploitable. N1 has no timeframe.</p>
+      <p>Anything not fully mitigated or remediated within 192 days of evaluation becomes an accepted vulnerability (<span class="nw">VER-TFR-MAV</span>). Known exploited vulnerabilities are due for remediation by the dates in CISA's catalog, even when fully mitigated (<span class="nw">VDR-TFR-KEV</span>).</p>
+      <p>Decima covers Rev5 and 20x, Classes B, C and D. VER does not apply to Class A.</p>
+      <p>VDR and VER became mandatory on December 7, 2026, and the automatic grace period ends March 7, 2027. On March 8, 2027, FedRAMP revokes certification for services with neither a full migration nor an approved corrective action plan.</p>
+
+      <h2 id="data">Where your data stays</h2>
+      <p>Decima runs on Atlassian Forge.</p>
+      <ul>
+        <li>It makes no calls to servers outside Atlassian.</li>
+        <li>Each vulnerability record lives on its own Jira issue, in your Jira site. Settings and integrity fingerprints live in Forge storage.</li>
+        <li>It stores no Atlassian account IDs. A false positive correction posts as a Jira comment from the person who made it, so Jira records who and when.</li>
+        <li>A record changed outside Decima, through Jira's API or another app, gets flagged in the panel and in the reports.</li>
+        <li>Decima produces the report files and you submit them. It sends nothing to FedRAMP or to agencies.</li>
+      </ul>
+
+      <h2 id="contact">Contact</h2>
+      <p>Questions about Decima go to <a href="mailto:robert@zensec.sh">robert@zensec.sh</a>. Security reports go to the same address, and the <a href="/security/">security page</a> lists what to include.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <a href="/security/">Security</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/.well-known/security.txt">security.txt</a>
+      </p>
+      <p>&copy; 2026 ZenSec. FedRAMP is a program of the U.S. General Services Administration. ZenSec and Decima are not affiliated with or endorsed by FedRAMP or GSA. Atlassian and Jira are trademarks of Atlassian.</p>
+    </div>
+  </footer>
+</body>
+</html>
