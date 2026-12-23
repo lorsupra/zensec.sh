@@ -43,11 +43,11 @@
       <h2 id="what">What Kunado does</h2>
       <dl>
         <dt>Evaluation panel</dt>
-        <dd>A panel on each vulnerability ticket records whether the vulnerability is likely exploitable, whether it is internet-reachable and its Potential Agency Impact (PAIN) rating. Every change goes into the record's history with a timestamp.</dd>
+        <dd>A panel on each vulnerability ticket records whether the vulnerability is likely exploitable, whether it is internet-reachable and its Potential Agency Impact (PAIN) rating. Each evaluation, reduction, acceptance and close goes into the record's history with a timestamp.</dd>
         <dt>Deadlines</dt>
         <dd>For each item, Kunado works out the evaluation deadline, the PAIN reduction window and the 192-day acceptance point. For a known exploited vulnerability it also tracks the CISA due date you enter. Items get flagged as late, overdue or likely to go overdue.</dd>
         <dt>Worklist</dt>
-        <dd>One page lists what needs evaluation, what is due soon, what is overdue and what has to be marked accepted.</dd>
+        <dd>One page lists what needs evaluation, what is due soon, what is overdue, and what is accepted or close to day 192.</dd>
         <dt>Reports</dt>
         <dd>Kunado builds the Vulnerability Detail Report, Accepted Vulnerability Info and a history snapshot in FedRAMP's JSON formats, plus a monthly report written for people. The JSON files are checked against FedRAMP's published schemas, and all four files get attached to the Jira ticket you pick.</dd>
       </dl>
@@ -87,7 +87,7 @@
       <p>Kunado runs on Atlassian Forge.</p>
       <ul>
         <li>It makes no calls to servers outside Atlassian.</li>
-        <li>Each vulnerability record lives on its own Jira issue, in your Jira site. Settings and integrity fingerprints live in Forge storage.</li>
+        <li>Each vulnerability record lives on its own Jira issue, in your Jira site. Forge storage holds settings, integrity fingerprints, change logs, report history and temporary copies of record fields.</li>
         <li>It stores no Atlassian account IDs. A false positive correction posts as a Jira comment from the person who made it, so Jira records who and when.</li>
         <li>A record changed outside Kunado, through Jira's API or another app, gets flagged in the panel and in the reports.</li>
         <li>Kunado produces the report files and you submit them. It sends nothing to FedRAMP or to agencies.</li>
