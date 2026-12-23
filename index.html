@@ -55,10 +55,10 @@
 
       <h2 id="deadlines">Deadlines</h2>
       <p>Every timeframe in Kunado comes from FedRAMP's machine-readable rules file, currently release CR26.v33. When FedRAMP publishes a new release, ZenSec rebuilds them from it and tests again.</p>
-      <p>Evaluation is due 7 days after detection for Class B, 5 days for Class C and 2 days for Class D (<span class="nw">VER-TFR-EVU</span>). After evaluation, the time allowed to reduce PAIN depends on the class, the rating and the exposure (<span class="nw">VDR-TFR-PVR</span>):</p>
+      <p>FedRAMP says you should evaluate a vulnerability within 7 days of detecting it for Class B, 5 days for Class C and 2 days for Class D (<span class="nw">VER-TFR-EVU</span>). After that, the recommended time to reduce PAIN depends on your class, the rating and the exposure (<span class="nw">VDR-TFR-PVR</span>):</p>
       <div class="table-scroll">
         <table>
-          <caption>Time to reduce PAIN, counted from evaluation</caption>
+          <caption>Recommended time to reduce PAIN, counted from evaluation</caption>
           <thead>
             <tr><th scope="col">Class</th><th scope="col">PAIN</th><th scope="col">LEV + IRV</th><th scope="col">LEV + NIRV</th><th scope="col">NLEV</th></tr>
           </thead>
@@ -79,7 +79,8 @@
         </table>
       </div>
       <p class="note">LEV: likely exploitable. IRV: internet-reachable. NIRV: not internet-reachable. NLEV: not likely exploitable. N0 and N1 have no timeframe.</p>
-      <p>Anything not fully mitigated or remediated within 192 days of evaluation becomes an accepted vulnerability (<span class="nw">VER-TFR-MAV</span>). Known exploited vulnerabilities are due for remediation by the dates in CISA's catalog, even when fully mitigated (<span class="nw">VDR-TFR-KEV</span>).</p>
+      <p>If an item is overdue or will be, your report has to explain why (<span class="nw">VER-RPT-VDT</span>).</p>
+      <p>Anything not fully mitigated or remediated within 192 days of evaluation becomes an accepted vulnerability (<span class="nw">VER-TFR-MAV</span>). FedRAMP says you should remediate known exploited vulnerabilities by the dates in CISA's catalog, even after you've fully mitigated them (<span class="nw">VDR-TFR-KEV</span>).</p>
       <p>Kunado covers Rev5 and 20x, Classes B, C and D. VER does not apply to Class A.</p>
       <p>VDR and VER became mandatory on December 7, 2026, and the automatic grace period ends March 7, 2027. On March 8, 2027, FedRAMP revokes certification for services still not fully migrated, unless they have an approved corrective action plan.</p>
 
