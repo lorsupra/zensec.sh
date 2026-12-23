@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Security | ZenSec</title>
-  <meta name="description" content="How to report a security problem in Decima or zensec.sh, and how Decima is built.">
+  <meta name="description" content="How to report a security problem in Kunado or zensec.sh, and how Kunado is built.">
   <link rel="canonical" href="https://zensec.sh/security/">
   <link rel="icon" href="/assets/enso.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -15,7 +15,7 @@
     <div class="wrap">
       <a class="brand" href="/"><svg viewBox="0 0 100 100" width="26" height="26" aria-hidden="true"><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-dasharray="196 37" transform="rotate(-62 50 50)"/><circle cx="50" cy="50" r="37" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-dasharray="60 173" transform="rotate(-62 50 50)"/></svg>ZenSec</a>
       <nav class="site-nav" aria-label="Main">
-        <a href="/">Decima</a>
+        <a href="/">Kunado</a>
         <a href="/security/" aria-current="page">Security</a>
         <a href="/privacy/">Privacy</a>
       </nav>
@@ -25,10 +25,10 @@
   <main>
     <div class="wrap">
       <h1>Security</h1>
-      <p class="updated">Last updated December 19, 2026</p>
+      <p class="updated">Last updated December 22, 2026</p>
 
       <h2>Reporting a vulnerability</h2>
-      <p>If you find a security problem in Decima or on zensec.sh, email <a href="mailto:support@zensec.sh?subject=Security%20report">support@zensec.sh</a> with the steps to reproduce it and the impact you see. Please keep the details private until a fix ships.</p>
+      <p>If you find a security problem in Kunado or on zensec.sh, email <a href="mailto:support@zensec.sh?subject=Security%20report">support@zensec.sh</a> with the steps to reproduce it and the impact you see. Please keep the details private until a fix ships.</p>
 
       <h2>Testing rules</h2>
       <ul>
@@ -37,9 +37,9 @@
         <li>Do not run load tests or automated scanners against zensec.sh or Atlassian's services.</li>
       </ul>
 
-      <h2>How Decima is built</h2>
+      <h2>How Kunado is built</h2>
       <ul>
-        <li>Decima runs on Atlassian Forge and makes no calls to servers outside Atlassian.</li>
+        <li>Kunado runs on Atlassian Forge and makes no calls to servers outside Atlassian.</li>
         <li>Each Jira permission it requests gets reviewed against what the code uses.</li>
         <li>Each development stage flagged for security gets a separate security review before it closes. Each High or Medium finding gets a failing test, then a fix, then a second review.</li>
         <li>Every FedRAMP timeframe in the code is generated from FedRAMP's published rules file and tested against it.</li>

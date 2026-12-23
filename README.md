@@ -4,7 +4,7 @@ Source for https://zensec.sh, the ZenSec website.
 
 Plain HTML and CSS served by GitHub Pages from the `main` branch. No build step.
 
-- `index.html`: home page and Decima overview
+- `index.html`: home page and Kunado overview
 - `security/`, `privacy/`: policy pages
 - `.well-known/security.txt`: security contact (RFC 9116). Update `Expires` before 2027-12-18.
 - `.nojekyll`: tells GitHub Pages to serve files as-is, so `.well-known/` gets published
