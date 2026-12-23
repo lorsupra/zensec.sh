@@ -28,25 +28,25 @@
       <p class="updated">Last updated December 22, 2026</p>
 
       <h2>Reporting a vulnerability</h2>
-      <p>If you find a security problem in Kunado or on zensec.sh, email <a href="mailto:support@zensec.sh?subject=Security%20report">support@zensec.sh</a> with the steps to reproduce it and the impact you see. Please keep the details private until a fix ships.</p>
+      <p>If you find a security problem in Kunado or on zensec.sh, email <a href="mailto:support@zensec.sh?subject=Security%20report">support@zensec.sh</a>. Include the steps to reproduce it and what it lets an attacker do. Please keep it private until it's fixed.</p>
 
       <h2>Testing rules</h2>
       <ul>
-        <li>Test against your own Jira site and your own data only.</li>
-        <li>Do not access data belonging to anyone else.</li>
-        <li>Do not run load tests or automated scanners against zensec.sh or Atlassian's services.</li>
+        <li>Test only on your own Jira site, with your own data.</li>
+        <li>Don't access anyone else's data.</li>
+        <li>Don't run load tests or automated scanners against zensec.sh or Atlassian's services.</li>
       </ul>
 
       <h2>How Kunado is built</h2>
       <ul>
         <li>Kunado runs on Atlassian Forge and makes no calls to servers outside Atlassian.</li>
-        <li>Each Jira permission it requests gets reviewed against what the code uses.</li>
-        <li>Each development stage flagged for security gets a separate security review before it closes. Each High or Medium finding gets a failing test, then a fix, then a second review.</li>
-        <li>Every FedRAMP timeframe in the code is generated from FedRAMP's published rules file and tested against it.</li>
+        <li>ZenSec checks every Jira permission Kunado asks for against what the code uses.</li>
+        <li>Security-sensitive code gets a separate review before release. If the review finds a High or Medium problem, ZenSec writes a failing test, fixes the code, and has the fix reviewed again.</li>
+        <li>Every timeframe comes from FedRAMP's published rules file, and ZenSec tests the code against it.</li>
       </ul>
 
-      <h2>Machine-readable contact</h2>
-      <p>The same contact details are published at <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</p>
+      <h2>security.txt</h2>
+      <p>The same contact details are in <a href="/.well-known/security.txt">/.well-known/security.txt</a>.</p>
     </div>
   </main>
 

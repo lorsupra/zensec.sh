@@ -35,30 +35,30 @@
   <main>
     <div class="wrap">
       <h1>Kunado puts VDR and VER deadlines and reports inside Jira</h1>
-      <p class="intro">Kunado is a Jira Cloud app for cloud providers under FedRAMP's Vulnerability Detection and Response (VDR) and Vulnerability Evaluation and Reporting (VER) rules. Your team records each evaluation on the vulnerability ticket. Kunado works out the deadlines from it and builds the required reports from the same records.</p>
-      <p>Kunado is in development and not yet listed on the Atlassian Marketplace.</p>
+      <p class="intro">Kunado is a Jira Cloud app for cloud providers under FedRAMP's Vulnerability Detection and Response (VDR) and Vulnerability Evaluation and Reporting (VER) rules. Your team records each evaluation on the ticket. Kunado works out the deadlines and builds the required reports.</p>
+      <p>Kunado is still in development and isn't on the Atlassian Marketplace yet.</p>
       <p class="contact-line"><a class="button" href="mailto:support@zensec.sh?subject=Kunado">Email support@zensec.sh</a> <a href="#data">How Kunado handles data</a></p>
       <div class="shot"><a href="/assets/kunado-panel.png"><img src="/assets/kunado-panel.png" width="844" height="742" alt="The Kunado panel on a Jira ticket: status Open, detected 2026-12-20, evaluation due 2026-12-27, evaluated 2026-12-22, likely exploitable and internet-reachable, PAIN N4, reduce PAIN by 2026-12-30, becomes accepted after 2027-07-02, and a possible reportable incident notice under VER-TFR-IRI."></a></div>
 
       <h2 id="what">What Kunado does</h2>
       <dl>
         <dt>Evaluation panel</dt>
-        <dd>A panel on each vulnerability ticket records whether the vulnerability is likely exploitable, whether it is internet-reachable and its Potential Agency Impact (PAIN) rating. Each evaluation, reduction, acceptance and close goes into the record's history with a timestamp.</dd>
+        <dd>Open a ticket and record whether the vulnerability is likely exploitable and internet-reachable, plus its Potential Agency Impact (PAIN) rating. Kunado timestamps every evaluation, reduction, acceptance and close.</dd>
         <dt>Deadlines</dt>
-        <dd>For each item, Kunado works out the evaluation deadline, the PAIN reduction window and the 192-day acceptance point. For a known exploited vulnerability it also tracks the CISA due date you enter. Items get flagged as late, overdue or likely to go overdue.</dd>
+        <dd>Kunado works out when each evaluation is due, how long you have to reduce PAIN, and the day an open item becomes accepted, 192 days after its evaluation. For a known exploited vulnerability, you enter CISA's due date and Kunado tracks it. It marks anything late, overdue or likely to go overdue.</dd>
         <dt>Worklist</dt>
-        <dd>One page lists what needs evaluation, what is due soon, what is overdue, and what is accepted or close to day 192.</dd>
+        <dd>See what needs evaluation, what's due soon or overdue, and what's accepted or close to day 192.</dd>
         <dt>Reports</dt>
-        <dd>Kunado builds the Vulnerability Detail Report, Accepted Vulnerability Info and a history snapshot in FedRAMP's JSON formats, plus a monthly report written for people. The JSON files are checked against FedRAMP's published schemas, and all four files get attached to the Jira ticket you pick.</dd>
+        <dd>Kunado builds the Vulnerability Detail Report, Accepted Vulnerability Info and a history snapshot in FedRAMP's JSON formats, plus a readable HTML report. It checks the JSON against FedRAMP's published schemas and attaches all four files to the Jira ticket you pick.</dd>
       </dl>
-      <p>Kunado doesn't scan for vulnerabilities. Your scanners keep finding them and opening tickets the way they do now.</p>
+      <p>Kunado doesn't scan for vulnerabilities, so keep your scanner.</p>
 
-      <h2 id="deadlines">Deadlines Kunado applies</h2>
-      <p>Kunado generates every timeframe from FedRAMP's machine-readable rules file. The current build uses release CR26.v33. When FedRAMP publishes a new release, the timeframes get regenerated from it and retested.</p>
+      <h2 id="deadlines">Deadlines</h2>
+      <p>Every timeframe in Kunado comes from FedRAMP's machine-readable rules file, currently release CR26.v33. When FedRAMP publishes a new release, ZenSec rebuilds them from it and tests again.</p>
       <p>Evaluation is due 7 days after detection for Class B, 5 days for Class C and 2 days for Class D (<span class="nw">VER-TFR-EVU</span>). After evaluation, the time allowed to reduce PAIN depends on the class, the rating and the exposure (<span class="nw">VDR-TFR-PVR</span>):</p>
       <div class="table-scroll">
         <table>
-          <caption>Time allowed from evaluation to reduce PAIN</caption>
+          <caption>Time to reduce PAIN, counted from evaluation</caption>
           <thead>
             <tr><th scope="col">Class</th><th scope="col">PAIN</th><th scope="col">LEV + IRV</th><th scope="col">LEV + NIRV</th><th scope="col">NLEV</th></tr>
           </thead>
@@ -81,20 +81,20 @@
       <p class="note">LEV: likely exploitable. IRV: internet-reachable. NIRV: not internet-reachable. NLEV: not likely exploitable. N0 and N1 have no timeframe.</p>
       <p>Anything not fully mitigated or remediated within 192 days of evaluation becomes an accepted vulnerability (<span class="nw">VER-TFR-MAV</span>). Known exploited vulnerabilities are due for remediation by the dates in CISA's catalog, even when fully mitigated (<span class="nw">VDR-TFR-KEV</span>).</p>
       <p>Kunado covers Rev5 and 20x, Classes B, C and D. VER does not apply to Class A.</p>
-      <p>VDR and VER became mandatory on December 7, 2026, and the automatic grace period ends March 7, 2027. On March 8, 2027, FedRAMP revokes certification for services with neither a full migration nor an approved corrective action plan.</p>
+      <p>VDR and VER became mandatory on December 7, 2026, and the automatic grace period ends March 7, 2027. On March 8, 2027, FedRAMP revokes certification for services still not fully migrated, unless they have an approved corrective action plan.</p>
 
       <h2 id="data">Where your data stays</h2>
       <p>Kunado runs on Atlassian Forge.</p>
       <ul>
         <li>It makes no calls to servers outside Atlassian.</li>
-        <li>Each vulnerability record lives on its own Jira issue, in your Jira site. Forge storage holds settings, integrity fingerprints, change logs, report history and temporary copies of record fields.</li>
-        <li>It stores no Atlassian account IDs. A false positive correction posts as a Jira comment from the person who made it, so Jira records who and when.</li>
-        <li>A record changed outside Kunado, through Jira's API or another app, gets flagged in the panel and in the reports.</li>
-        <li>Kunado produces the report files and you submit them. It sends nothing to FedRAMP or to agencies.</li>
+        <li>Kunado saves each vulnerability record on its own Jira ticket, in your Jira site. In Forge storage it keeps settings, change logs, report history, temporary copies of record fields and the fingerprints it uses to spot outside changes.</li>
+        <li>It stores no Atlassian account IDs. When someone corrects a false positive call, Kunado posts it as a Jira comment in their name.</li>
+        <li>If another app or Jira's API changes a record, Kunado flags it in the panel and in the reports.</li>
+        <li>You submit the report files yourself. Kunado sends nothing to FedRAMP or to agencies.</li>
       </ul>
 
       <h2 id="contact">Contact</h2>
-      <p>Questions about Kunado go to <a href="mailto:support@zensec.sh">support@zensec.sh</a>. Security reports go to the same address, and the <a href="/security/">security page</a> lists what to include.</p>
+      <p>Email <a href="mailto:support@zensec.sh">support@zensec.sh</a> with questions about Kunado. To report a security problem, follow the steps on the <a href="/security/">security page</a>.</p>
     </div>
   </main>
 
